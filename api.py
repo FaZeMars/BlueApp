@@ -7,14 +7,14 @@ from project import MAX_AMOUNT, get_rate, rate_value, calculate_savings
 app = FastAPI(title="BlueApp API")
 
 
-@app.get("/savings")
-
+@app.get("/")
 def home():
     return {
         "message": "Welcome to BlueApp API",
         "documentation": "/docs",
     }
 
+@app.get("/savings")
 def savings(amount: float = Query(gt=0, le=MAX_AMOUNT)):
     try:
         card_rate = rate_value(get_rate("dolares/tarjeta"), "venta")
